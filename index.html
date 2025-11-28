@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portfolio Gaussian Scroll</title>
+<style>
+body{
+  margin:0;
+  padding:40px;
+  background:white;
+  display:flex;
+  justify-content:center;
+  font-family:Arial, sans-serif;
+  /* Добавляем высоту, чтобы было куда скроллить внизу */
+  padding-bottom: 10vh; 
+}
+.wrap{
+  width:100%;
+  max-width:1200px;
+  display:flex;
+  flex-direction:column;
+  /* Это и есть наше фиксированное расстояние между ВИДИМЫМИ границами */
+  gap:20px; 
+  align-items: center;
+}
+.row{
+  display:flex;
+  justify-content:center;
+  align-items: center; /* Важно для центрирования при смене размера */
+  gap:20px;
+  width:100%;
+  /* Убираем жесткое влияние высоты ряда, пусть зависит от контента */
+}
+
+/* Настройки ширины для разных классов рядов (как было у вас) */
+.row.row-1 img{ max-width:65%; height:auto; }
+.row.row-2 img{ max-width:45%; height:auto; }
+.row.row-3 img{ max-width:50%; height:auto; }
+.row.row-4 img{ max-width:45%; height:auto; }
+.row.row-5 img{ max-width:35%; height:auto; }
+.row.row-6 img{ max-width:90%; height:auto; }
+.row.row-7 img{ max-width:70%; height:auto; }
+.row.row-8 video{ max-width:70%; height:auto; }
+
+img, video {
+  display: block;
+  /* Начальный масштаб - это лишь default, JS перепишет его мгновенно */
+  transform: scale(0.7);
+ 
+  /* Оптимизация рендеринга для плавности */
+  will-change: transform, margin;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div style="
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    margin-bottom: 40px;
+">
+    <div style="font-size: 24px;">PORTFOLIO</div>
+    <br>
+    <div>Daria Orlova</div>
+    <div>3D Product Visualization / 3D Modeling</div>
+    <br>
+    <div>Blender | Cycles | Octane | Photoshop</div>
+
+</div>
+
+<!-- Строка 1 -->
+<div class="row row-1">
+  <img src="images/FileName_DenoisedBeauty_ViewLayer_241.png" alt="Img 1">
+</div>
+
+<!-- Строка 2 -->
+<div class="row row-2">
+  <img src="images/ezgif-4ff2867b7669ffe6.gif" alt="Img 2">
+  <img src="images/ezgif-4b59291ac74ddec1.gif" alt="Img 3">
+</div>
+
+<!-- Строка 3 -->
+<div class="row row-1">
+  <img src="images/с2.29.10.png" alt="Img 4">
+</div>
+
+<!-- Строка 4 -->
+<div class="row row-2">
+  <img src="images/С2.2.2.png" alt="Img 5">
+  <img src="images/ezgif-4130caf4e9d1c0b4.gif" alt="Img 6">
+</div>
+
+<!-- Строка 5 -->
+<div class="row row-3">
+  <img src="images/untitled4edited2cop2.png" alt="Img 7">
+  <img src="images/untitled4edited2cop.png" alt="Img 8">
+</div>
+
+<!-- Строка 6 -->
+<div class="row row-1">
+  <img src="images/20240905-4.jpg" alt="Img 9">
+</div>
+
+<!-- Строка 7 -->
+<div class="row row-4">
+  <img src="images/20240905-2.jpg" alt="Img 10">
+  <img src="images/20240905-5.jpg" alt="Img 11">
+</div>
+
+<!-- Строка 8 video -->
+<div class="row row-8">
+  <video src="videos/Comp 1.mp4" controls muted loop playsinline>
+    Ваш браузер не поддерживает тег video.
+  </video>
+</div>
+
+<!-- Строка 9 -->
+<div class="row row-5">
+  <img src="images/ezgif-2-76bbd510f0.gif" alt="Img 12">
+  <img src="images/ezgif-2-90aec0a985.gif" alt="Img 13">
+  <img src="images/ezgif-2-83a421d2f6.gif" alt="Img 14">
+</div>
+
+<!-- Строка 10 -->
+<div class="row row-1">
+  <img src="images/20240907-6.jpg" alt="Img 15">
+</div>
+
+<!-- Строка 11 -->
+<div class="row row-6">
+  <img src="images/20240808-2.jpg" alt="Img 16">
+</div>
+
+<!-- Строка 12 -->
+<div class="row row-7">
+  <img src="images/20240808-5.jpg" alt="Img 17">
+  <img src="images/20240808-8.jpg" alt="Img 18">
+</div>
+
+<!-- Строка 13 -->
+<div class="row row-6">
+  <img src="images/20240808-7.jpg" alt="Img 19">
+</div>
+
+</div>
+
+<script>
+// Элементы, которые будем анимировать
+const items = document.querySelectorAll('.row img, .row video');
+
+// Константы для настройки анимации
+const MIN_SCALE = 0.7; // Минимальный размер (по краям)
+const MAX_SCALE = 1.0; // Максимальный размер (в центре)
+const SPREAD = 2.5;    // Насколько "широкая" зона фокуса. Чем больше число, тем плавнее переход.
+
+function animate() {
+    const viewportCenter = window.innerHeight / 2;
+    
+    // Проходим циклом по всем элементам
+    // Используем requestAnimationFrame, но расчет выполняем внутри цикла
+    
+    items.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        // Центр элемента относительно вьюпорта
+        const elementCenter = rect.top + (rect.height / 2);
+        
+        // Дистанция от центра экрана до центра элемента
+        const distanceFromCenter = elementCenter - viewportCenter;
+        
+        // ГАУССОВО РАСПРЕДЕЛЕНИЕ (Колокол)
+        // Формула: e^(-x^2 / 2sigma^2)
+        // Нормализуем дистанцию относительно высоты экрана для универсальности
+        const normalizedDist = distanceFromCenter / (window.innerHeight / SPREAD);
+        const gaussian = Math.exp(-Math.pow(normalizedDist, 2));
+        
+        // Интерполяция Scale между 0.7 и 1.0 на основе Гаусса (0..1)
+        const currentScale = MIN_SCALE + ((MAX_SCALE - MIN_SCALE) * gaussian);
+        
+        // 1. Применяем Scale
+        el.style.transform = `scale(${currentScale})`;
+        
+        // 2. КОРРЕКЦИЯ ОТСТУПОВ (MAGETIC BORDER)
+        // transform: scale визуально уменьшает элемент, но DOM-блок остается старым.
+        // Нам нужно "схлопнуть" пустые поля сверху и снизу, чтобы ряды прилипли.
+        
+        // Истинная высота элемента в DOM (без учета трансформации)
+        const domHeight = el.offsetHeight; 
+        
+        // Визуальная высота после трансформации
+        const visualHeight = domHeight * currentScale;
+        
+        // Разница, которую нужно компенсировать (общая на верх и низ)
+        const heightDiff = domHeight - visualHeight;
+        
+        // Сдвигаем margin-top и margin-bottom в минус на половину разницы
+        const marginCorrection = -(heightDiff / 2);
+        
+        el.style.marginTop = `${marginCorrection}px`;
+        el.style.marginBottom = `${marginCorrection}px`;
+    });
+
+    requestAnimationFrame(animate);
+}
+
+// Запускаем цикл анимации
+requestAnimationFrame(animate);
+
+// Дополнительный пересчет на изменение размера окна, чтобы не сбивалась математика
+window.addEventListener('resize', animate);
+
+</script>
+</body>
+</html>
+
